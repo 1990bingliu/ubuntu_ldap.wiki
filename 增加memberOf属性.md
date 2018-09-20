@@ -1,3 +1,4 @@
+# 创建memberOf属性方法
 参考[参考资料](http://www.adimian.com/blog/2014/10/how-to-enable-memberof-using-openldap/)
 
 但是文章上用的ldap的版本有些旧了，有些属性的名字在新的版本的ldap里边已经变更了，所以记录一下。
@@ -17,7 +18,7 @@
     olcModuleLoad: memberof
     olcModulePath: /usr/lib/ldap
 
-    dn: olcOverlay=memberof,olcDatabase={1}hdb,cn=config
+    dn: olcOverlay=memberof,olcDatabase={1}bdb,cn=config
     objectClass: olcConfig
     objectClass: olcMemberOf
     objectClass: olcOverlayConfig
@@ -37,7 +38,7 @@
 ```
 创建并编辑`refint2.ldif` 内容如下：
 ```
-    dn: olcOverlay=refint,olcDatabase={1}hdb,cn=config
+    dn: olcOverlay=refint,olcDatabase={1}bdb,cn=config
     objectClass: olcConfig
     objectClass: olcOverlayConfig
     objectClass: olcRefintConfig
@@ -57,3 +58,7 @@ sudo ldapadd -Q -Y EXTERNAL -H ldapi:/// -f  refint2.ldif
 完成之后，参照链接里的文章，新建一个组，往组里新建一个用户,然后执行测试：
 `ldapsearch -x -LLL -H ldap:/// -b uid=test,ou=users,dc=abc,dc=chinamobile,dc=com dn memberof`
 如果出现了memberof属性，则说明添加成功
+
+# 创建过程中的坑
+* `memberof_config.ldif`文件中`olcModulePath:/usr/lib/ldap` 需求确定(64位与32位的不一样，可能是/usr/lib32/openldap)
+* `memberof_config.ldif`文件中`dn: olcOverlay=memberof,olcDatabase={1}bdb,cn=config`的数据库类型需要与配置LDAP时指定的数据库类型一至
