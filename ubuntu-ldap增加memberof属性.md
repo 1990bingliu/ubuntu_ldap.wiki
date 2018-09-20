@@ -58,3 +58,8 @@ Save the file and load the file into the ldap schema
 ldapadd -Y EXTERNAL -H ldapi:/// -f refint.ldif
 ```
 You should now have a fully functional OpenLDAP server with the memeberOf attribute.
+
+test memberOf
+```
+ldapsearch -x -LLL -H ldap:/// -b uid=test,ou=users,dc=abc,dc=chinamobile,dc=com dn memberof
+```
