@@ -37,7 +37,7 @@ adding new entry "cn=module,cn=config"
 adding new entry "olcOverlay={1}refint,olcDatabase={1}hdb,cn=config"
 
 ```
-When print tip like :`ldap_add: Insufficient access (50)` , it mean's you must use supper user to operation cmd.(like `sudo ldap_add ....`)
+When print tips like :`ldap_add: Insufficient access (50)` , it mean's you must use supper user to operation cmd.(like `sudo ldap_add ....`)
 
 * [AdSense-B]
 Add referential integrety to the ldap config
